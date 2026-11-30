@@ -31,27 +31,35 @@ h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;mar
 .soft{color:var(--soft)}
 
 /* opening doors */
-#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;cursor:pointer;perspective:1600px;background:var(--deep)}
-.door{position:absolute;top:0;bottom:0;width:50%;background:
- repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.12) 46px 48px),
- linear-gradient(160deg,#a81a3b,#6d0c24);transition:transform 1.6s cubic-bezier(.6,0,.2,1);border:3px solid var(--gold);box-shadow:inset 0 0 0 10px #6d0c24,inset 0 0 0 12px var(--gold)}
+#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;cursor:pointer;perspective:1600px;background:#2a1404}
+.door{position:absolute;top:0;bottom:0;width:50%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,16px);padding:clamp(14px,3vw,28px);
+ background:linear-gradient(90deg,#6e4108,#c08a1c 18%,#f3d26c 42%,#fff0a8 50%,#e2b23f 62%,#a8730f 85%,#5e3606);
+ transition:transform 1.8s cubic-bezier(.6,0,.2,1);border:4px solid #4a2a04;box-shadow:inset 0 0 0 3px #ffe9a0,inset 0 0 40px rgba(80,40,0,.55)}
+.door::before{content:"";position:absolute;inset:6px;pointer-events:none;background:radial-gradient(circle,#fff6c8 0 2px,#8a5a10 2.5px 3.5px,transparent 4px) 0 0/22px 22px;
+ -webkit-mask:linear-gradient(#000,#000) top/100% 12px no-repeat,linear-gradient(#000,#000) bottom/100% 12px no-repeat,linear-gradient(#000,#000) left/12px 100% no-repeat,linear-gradient(#000,#000) right/12px 100% no-repeat;
+ mask:linear-gradient(#000,#000) top/100% 12px no-repeat,linear-gradient(#000,#000) bottom/100% 12px no-repeat,linear-gradient(#000,#000) left/12px 100% no-repeat,linear-gradient(#000,#000) right/12px 100% no-repeat}
+.pn{border-radius:6px;display:grid;place-items:center;background:linear-gradient(135deg,#e9bd4a,#b07a14);box-shadow:inset 3px 3px 6px rgba(70,35,0,.6),inset -2px -2px 4px rgba(255,240,180,.7),0 1px 0 rgba(255,240,180,.6)}
+.pn svg{width:72%;max-height:78%}
+.knock{position:absolute;top:50%;width:clamp(34px,8vw,52px);aspect-ratio:1;margin-top:clamp(70px,16vw,110px);border-radius:50%;border:5px solid #d9a52e;box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 0 0 2px #fff0a8}
+.door.l .knock{right:clamp(10px,3vw,22px)}.door.r .knock{left:clamp(10px,3vw,22px)}
+.plaque{display:inline-block;margin:0 16px;padding:14px clamp(16px,4vw,32px) 12px;border-radius:14px;background:radial-gradient(ellipse at 50% 0,#a81a3b,#5e0a20);border:2px solid #ffd36b;box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 4px #5e0a20,inset 0 0 0 5px #f2a516}
 .door.l{left:0;transform-origin:left}.door.r{right:0;transform-origin:right}
 #gate.open .door.l{transform:rotateY(-105deg)}#gate.open .door.r{transform:rotateY(105deg)}
 #gate.open{pointer-events:none;background:transparent;transition:background 1.2s .4s}
 .seal{position:relative;z-index:2;width:100%;text-align:center;color:#fff3dc;transition:opacity .6s .5s}
 #gate.open .seal{opacity:0}
 .knot{display:flex;align-items:center;width:100%;margin-bottom:18px}
-.rib{flex:1;height:30px;background:linear-gradient(#ffd36b,#f2a516 45%,#b8740a);box-shadow:0 4px 10px rgba(0,0,0,.35);border-block:2px solid #fff1bf;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity 1s}
+.rib{flex:1;height:30px;background:linear-gradient(#d4284f,#a8102f 50%,#6d0c24);box-shadow:0 4px 10px rgba(0,0,0,.35);border-block:3px solid #ffd36b;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity 1s}
 .rib.l{transform-origin:left;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%)}
 .rib.r{transform-origin:right;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,12px 50%)}
 #gate.cut .rib.l{transform:translateX(-30%) rotate(-14deg) scaleX(.7);opacity:0}
 #gate.cut .rib.r{transform:translateX(30%) rotate(14deg) scaleX(.7);opacity:0}
 .seal .mono{flex:none;width:clamp(112px,32vw,150px);aspect-ratio:1;margin:0 -6px;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1;
- background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 55%,#b8740a);color:#6d0c24;font:clamp(40px,11vw,52px) "Great Vibes",cursive;box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 0 0 6px rgba(255,255,255,.25);transition:transform .8s}
+ background:radial-gradient(circle at 35% 30%,#c42a4e,#8a1131 55%,#4e0718);color:#ffd36b;font:clamp(40px,11vw,52px) "Great Vibes",cursive;border:4px solid #ffd36b;box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 5px #8a1131,inset 0 0 0 7px #f2a516;transition:transform .8s}
 #gate.cut .mono{transform:scale(1.12) rotate(-8deg)}
-.seal h1{font-size:clamp(26px,7vw,48px);letter-spacing:.04em;padding:0 16px}
+.seal h1{font-size:clamp(22px,6vw,44px);letter-spacing:.04em;color:#ffe6a8}
 .tap{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:48px;padding:12px 26px;border-radius:999px;border:0;cursor:pointer;
- background:linear-gradient(#ffd36b,#f2a516);color:#5e0a20;font:600 16px Mulish,sans-serif;animation:glow 1.8s infinite}
+ background:linear-gradient(#b0213f,#6d0c24);color:#ffe6a8;border:2px solid #ffd36b;font:600 16px Mulish,sans-serif;animation:glow 1.8s infinite}
 .tap svg{width:22px;height:22px}
 #gate.cut .tap{opacity:0;transition:opacity .3s}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,211,107,.7)}50%{box-shadow:0 0 0 14px rgba(255,211,107,0)}}
@@ -126,8 +134,8 @@ footer{font-size:13px;padding:22px;text-align:center;background:var(--deep);colo
   <div class="door l"></div><div class="door r"></div>
   <div class="seal">
     <div class="knot"><div class="rib l"></div><div class="mono" id="mono">P&amp;S</div><div class="rib r"></div></div>
-    <h1 id="tag">PAVAN WEDS SINDHU</h1>
-    <div style="color:#f4cfa6">Wedding invitation</div>
+    <div class="plaque"><h1 id="tag">PAVAN WEDS SINDHU</h1>
+    <div style="color:#f4cfa6">Wedding invitation</div></div><br>
     <div class="tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Tap to cut the ribbon</div>
   </div>
 </div>
@@ -264,6 +272,10 @@ $("events").innerHTML = WEDDING.events.map(e => `
 const NS = "http://www.w3.org/2000/svg";
 const use = (g, href, x, y, rot, sc) => { const u = document.createElementNS(NS, "use"); u.setAttribute("href", href); u.setAttribute("transform", `translate(${x} ${y}) rotate(${rot||0}) scale(${sc||1})`); g.appendChild(u); };
 for (let i = 0; i <= 22; i++) { const t = i / 22, x = 10 + 380 * t, y = 2 + Math.sin(t * Math.PI) * 3; use($("toran"), "#leaf", x, y, Math.sin(t * 20) * 12, .6); use($("toran"), "#m", x, y, 0, .75); }
+
+/* carved golden door panels */
+const lotus = `<svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="#6b3e06" stroke-width="3">${[...Array(8)].map((_, i) => `<path transform="rotate(${i * 45})" d="M0 -8 C12 -18 10 -34 0 -44 C-10 -34 -12 -18 0 -8Z" fill="#f6d77a"/>`).join("")}<circle r="12" fill="#c08a1c"/><circle r="5" fill="#fff0a8"/><circle r="46" stroke-width="2"/></g></svg>`;
+document.querySelectorAll(".door").forEach(d => { d.innerHTML = Array(8).fill(`<div class="pn">${lotus}</div>`).join("") + '<div class="knock"></div>'; });
 
 /* gate */
 const gate = $("gate");
